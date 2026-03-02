@@ -9,9 +9,19 @@ namespace SocialMedia.DataAccess.Repositories.Implementations.Generic
     public class Repository<T> : IRepository<T> where T : BaseEntity
     {
         private readonly AppDbContext _context;
+        protected readonly DbSet<T> _dbSet;
         public Repository(AppDbContext context)
         {
             _context = context;
+            _dbSet = context.Set<T>();
+        }
+
+        public async Task<int> CountAsync(Expression<Func<T, bool>>? predicate = null)
+        {
+            if (predicate == null)
+                return await _dbSet.CountAsync();
+
+            return await _dbSet.CountAsync(predicate);
         }
 
         public async Task AddAsync(T entity)

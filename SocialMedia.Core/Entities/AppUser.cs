@@ -7,6 +7,8 @@ namespace SocialMedia.Core.Entities
     {
         // Profile məlumatları
         public string Fullname { get; set; }
+        public string RefreshToken { get; set; }
+        public DateTime RefreshTokenExpiredDate { get; set; }
 
         // 1-1 relation
         public UserProfile Profile { get; set; }
@@ -14,9 +16,9 @@ namespace SocialMedia.Core.Entities
         // Relations
         public ICollection<Post> Posts { get; set; }
         public ICollection<Comment> Comments { get; set; }
-        public ICollection<PostLike> PostLike { get; set; } 
-        //public ICollection<Follow> Followers { get; set; }
-        //public ICollection<Follow> Following { get; set; }
+        public ICollection<PostLike> PostLike { get; set; }
+        public ICollection<Follow> Followers { get; set; }
+        public ICollection<Follow> Following { get; set; }
         //public ICollection<GroupMember> GroupMemberships { get; set; }
 
     }

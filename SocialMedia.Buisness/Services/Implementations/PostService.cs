@@ -21,6 +21,7 @@ namespace SocialMedia.Buisness.Services.Implementations
             {
                 Content = dto.Content,
                 ImageUrl = imageUrl,
+                CreatedDate = DateTime.UtcNow,
                 UserId = userId,
                 LikeCount = 0,
                 CommentCount = 0,

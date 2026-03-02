@@ -49,6 +49,8 @@ namespace SocialMedia.Buisness.Services.Implementations
 
         public async Task<bool> FileDeleteAsync(string filePath)
         {
+
+            if(filePath == null) return false;
             try
             {
                 string publicIdWithExtension = filePath.Substring(filePath.LastIndexOf("MPA101"));

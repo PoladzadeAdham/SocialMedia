@@ -1,5 +1,6 @@
 ﻿using FluentValidation.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
@@ -20,17 +21,24 @@ namespace SocialMedia.Buisness.ServiceRegistration
             services.AddScoped<IJwtService, JwtService>();
             services.AddScoped<IPostService, PostService>();
             services.AddScoped<ICloudinaryService, CloudinaryService>();
+            services.AddScoped<ICommentService, CommentService>();
+            services.AddScoped<IPostLikeService, PostLikeService>();
+            services.AddScoped<IUserProfileService, UserProfileService>();
+            services.AddScoped<IProfileViewService, ProfileViewService>();
 
             services.AddAutoMapper(_ => { }, typeof(BuisnessServiceRegistration).Assembly);
 
             var jwtOptionDto = configuration.GetSection("JwtOptions").Get<JwtOptionDto>() ?? new();
 
-            services.AddAuthentication(config =>
+            services.AddAuthentication(options =>
             {
-                config.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-            }).AddJwtBearer(opt =>
+                options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme; // ⭐ əlavə et
+                options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
+            })
+            .AddJwtBearer(opt =>
             {
-                opt.TokenValidationParameters = new()
+                opt.TokenValidationParameters = new TokenValidationParameters
                 {
                     ValidateIssuer = true,
                     ValidateAudience = true,
@@ -39,10 +47,22 @@ namespace SocialMedia.Buisness.ServiceRegistration
 
                     ValidIssuer = jwtOptionDto.Issuer,
                     ValidAudience = jwtOptionDto.Audience,
-                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptionDto.SecretKey)),
+                    IssuerSigningKey = new SymmetricSecurityKey(
+                        Encoding.UTF8.GetBytes(jwtOptionDto.SecretKey)
+                    ),
                     RoleClaimType = "Role"
                 };
 
+                // ⭐ Unauthorized zamanı redirect etməsin → 401 qaytarsın
+                opt.Events = new JwtBearerEvents
+                {
+                    OnChallenge = context =>
+                    {
+                        context.HandleResponse();
+                        context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                        return Task.CompletedTask;
+                    }
+                };
             });
 
 

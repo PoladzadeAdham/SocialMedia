@@ -28,7 +28,7 @@ namespace SocialMedia.Buisness.Services.Implementations
 
             //Payload
 
-            JwtPayload payload = new(_dto.Issuer, _dto.Audience, claims, DateTime.UtcNow, DateTime.UtcNow.AddMinutes(_dto.ExpireDate));
+            JwtPayload payload = new(_dto.Issuer, _dto.Audience, claims, DateTime.Now, DateTime.Now.AddMinutes(_dto.ExpireDate));
 
             JwtSecurityToken jwtSecurityToken = new(jwtHeader, payload);
 
@@ -36,10 +36,17 @@ namespace SocialMedia.Buisness.Services.Implementations
 
             string token = handler.WriteToken(jwtSecurityToken);
 
+
+            string refreshToken = Guid.NewGuid().ToString();
+
+
+
             return new()
             {
                 Token = token,
-                ExpirationDate = DateTime.UtcNow.AddMinutes(_dto.ExpireDate),
+                ExpirationDate = DateTime.Now.AddMinutes(_dto.ExpireDate),
+                RefreshToken = refreshToken,
+                RefreshTokenExpirationDate = DateTime.Now.AddMinutes(_dto.ExpireDate + 60)
             };
         }
 

@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialMedia.Buisness", "Soc
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialMedia.Api", "SocialMedia.Api\SocialMedia.Api.csproj", "{39A9ECE6-F00A-4725-87B2-C11C1818D7A9}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialMedia.Mvc", "SocialMedia.Mvc\SocialMedia.Mvc.csproj", "{47177D67-85D6-49D0-9628-E981CA8DE7D6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{39A9ECE6-F00A-4725-87B2-C11C1818D7A9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{39A9ECE6-F00A-4725-87B2-C11C1818D7A9}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{39A9ECE6-F00A-4725-87B2-C11C1818D7A9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{47177D67-85D6-49D0-9628-E981CA8DE7D6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{47177D67-85D6-49D0-9628-E981CA8DE7D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{47177D67-85D6-49D0-9628-E981CA8DE7D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{47177D67-85D6-49D0-9628-E981CA8DE7D6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

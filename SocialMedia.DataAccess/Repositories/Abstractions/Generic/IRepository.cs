@@ -13,6 +13,6 @@ namespace SocialMedia.DataAccess.Repositories.Abstractions.Generic
         void Update(T entity);
         void Delete(T entity);
         Task<int> SaveChangeAsync();
-
+        Task<int> CountAsync(Expression<Func<T, bool>>? predicate = null);
     }
 }

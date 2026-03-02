@@ -20,11 +20,24 @@ namespace SocialMedia.Core.Entities
 
         public string Address { get; set; }
 
-        public string ProfileImageUrl { get; set; }
-        public string CoverImageUrl { get; set; }
+        public string? ProfileImageUrl { get; set; }
+        public string? CoverImageUrl { get; set; }
         // Foreign Key
         public string UserId { get; set; }
 
         public AppUser User { get; set; }
+
+        // ===== Account Settings =====
+        public string? AlternateEmail { get; set; }
+
+        // JSON olaraq saxlanacaq
+        public List<string>? Languages { get; set; } = new();
+
+        // ===== Social Media =====
+        public string? FacebookUrl { get; set; }
+        public string? TwitterUrl { get; set; }
+        public string? InstagramUrl { get; set; }
+        public string? YouTubeUrl { get; set; }
+
     }
 }

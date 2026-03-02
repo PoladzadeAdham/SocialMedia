@@ -8,6 +8,7 @@ namespace SocialMedia.Buisness.Services.Abstractions
     {
         Task<ResultDto> RegisterAsync(RegisterDto dto);
         Task<ResultDto<AccessTokenDto>> LoginAsync(LoginDto loginDto);
+        Task<ResultDto<AccessTokenDto>> RefreshTokenAsync(string refreshToken);
 
     }
 }

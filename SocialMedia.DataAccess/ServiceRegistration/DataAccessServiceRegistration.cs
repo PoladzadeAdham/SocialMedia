@@ -19,6 +19,10 @@ namespace SocialMedia.DataAccess.ServiceRegistration
         public static IServiceCollection AddDataAcessServices(this IServiceCollection services, IConfiguration configuration)
         {
             services.AddScoped<IPostRepository, PostRepository>();
+            services.AddScoped<ICommentRepository, CommentRepository>();
+            services.AddScoped<IPostLikeRepository, PostLikeRepository>();
+            services.AddScoped<IUserProfileRepository, UserProfileRepository>(); 
+            services.AddScoped<IFollowRepository, FollowRepository>();          
 
             services.AddScoped<BaseAuditableInterceptor>();
             services.AddScoped<IContextInitializer, DbContextInitializer>();

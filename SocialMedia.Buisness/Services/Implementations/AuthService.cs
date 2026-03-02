@@ -9,6 +9,9 @@ using SocialMedia.Core.Entities;
 using SocialMedia.Core.Enums;
 using System.Security.Claims;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Http;
 
 namespace SocialMedia.Buisness.Services.Implementations
 {
@@ -35,6 +38,14 @@ namespace SocialMedia.Buisness.Services.Implementations
             if (isTruePassword is false)
                 throw new LoginException();
 
+            AccessTokenDto tokenResult = await _getAccessToken(user);
+
+            return new(tokenResult);
+
+        }
+
+        private async Task<AccessTokenDto> _getAccessToken(AppUser user)
+        {
             var roles = await _userManager.GetRolesAsync(user);
 
             List<Claim> claims = new()
@@ -48,7 +59,23 @@ namespace SocialMedia.Buisness.Services.Implementations
 
             var tokenResult = _jwtService.CreateAccessToken(claims);
 
-            return new(tokenResult);
+            user.RefreshToken = tokenResult.RefreshToken;
+            user.RefreshTokenExpiredDate = tokenResult.RefreshTokenExpirationDate;
+
+            await _userManager.UpdateAsync(user);
+            return tokenResult;
+        }
+
+        public async Task<ResultDto<AccessTokenDto>> RefreshTokenAsync(string refreshToken)
+        {
+            var user = await _userManager.Users.FirstOrDefaultAsync(x=>x.RefreshToken == refreshToken && x.RefreshTokenExpiredDate > DateTime.UtcNow);
+
+            if(user is null)
+                throw new LoginException();
+
+            var newToken = await _getAccessToken(user);
+
+            return new(newToken);
 
         }
 

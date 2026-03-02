@@ -27,5 +27,14 @@ namespace SocialMedia.Api.Controllers
             return Ok(result);
         }
 
+
+        [HttpPost("[action]")]
+        public async Task<IActionResult> RefreshToken([FromBody] string token)
+        {
+            var result = await _service.RefreshTokenAsync(token);
+
+            return Ok(result);
+        }
+
     }
 }

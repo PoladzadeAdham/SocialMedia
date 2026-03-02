@@ -1,0 +1,103 @@
+﻿@model AccountSettingPageVm;
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between">
+                    <div class="header-title">
+                        <h4 class="card-title">Account Setting</h4>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="acc-edit">
+                        <form asp-action="AccountSetting" method="post">
+                            <div class="form-group mb-3">
+                                <label asp-for="AccountSettings.UserName" class="form-label">User Name:</label>
+                                <input asp-for="AccountSettings.UserName" class="form-control" />
+                                <span asp-validation-for="AccountSettings.UserName" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="AccountSettings.Email" class="form-label">Email Id:</label>
+                                <input asp-for="AccountSettings.Email" class="form-control" />
+                                <span asp-validation-for="AccountSettings.Email" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="AccountSettings.AlternateEmail" class="form-label">Alternate Email:</label>
+                                <input asp-for="AccountSettings.AlternateEmail" class="form-control" />
+                                <span asp-validation-for="AccountSettings.AlternateEmail" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="d-block form-label">Language Known:</label>
+                                @foreach (var lang in new[] { "English", "French", "Hindi", "Spanish", "Arabic", "Italian" })
+                                {
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input"
+                                               type="checkbox"
+                                               name="AccountSettings.Languages"
+                                               value="@lang"
+                                        @(Model.AccountSettings?.Languages?.Contains(lang) == true ? "checked" : "") />
+
+                                        <label class="form-check-label">@lang</label>
+                                    </div>
+                                }
+                            </div>
+
+                            <button type="submit" class="btn btn-primary me-2">Submit</button>
+                            <button type="reset" class="btn btn-danger">Cancel</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between">
+                    <div class="header-title">
+                        <h4 class="card-title">Social Media</h4>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="acc-edit">
+                        <form asp-action="SocialMedia" method="post">
+                            <div class="form-group mb-3">
+                                <label asp-for="SocialMedia.FacebookUrl" class="form-label">Facebook:</label>
+                                <input asp-for="SocialMedia.FacebookUrl" class="form-control" />
+                                <span asp-validation-for="SocialMedia.FacebookUrl" class="text-danger"></span>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label for="twitter" class="form-label">Twitter:</label>
+                                <input asp-for="SocialMedia.TwitterUrl" class="form-control" />
+                                <span asp-validation-for="SocialMedia.TwitterUrl" class="text-danger"></span>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label for="google" class="form-label">Google +:</label>
+                                <input type="text" class="form-control" id="google" name="Google"
+                                       value="Google" />
+                            </div>
+                            <div class="form-group mb-3">
+                                <label for="instagram" class="form-label">Instagram:</label>
+                                <input asp-for="SocialMedia.InstagramUrl" class="form-control" />
+                                <span asp-validation-for="SocialMedia.InstagramUrl" class="text-danger"></span>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label for="youtube" class="form-label">YouTube:</label>
+                                <input asp-for="SocialMedia.YouTubeUrl" class="form-control" />
+                                <span asp-validation-for="SocialMedia.YouTubeUrl" class="text-danger"></span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary me-2">Submit</button>
+                            <button type="reset" class="btn btn-danger">Cancel</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+      </div>
+    </div>

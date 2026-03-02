@@ -21,6 +21,8 @@ namespace SocialMedia.DataAccess.Context
             builder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
 
             builder.Entity<Post>().HasQueryFilter(x => !x.IsDeleted);
+            builder.Entity<Comment>().HasQueryFilter(x => !x.IsDeleted);
+            builder.Entity<PostLike>().HasQueryFilter(x => !x.IsDeleted);
             base.OnModelCreating(builder);
         }
 
@@ -29,6 +31,7 @@ namespace SocialMedia.DataAccess.Context
         public DbSet<Comment> Comments { get; set; }
         public DbSet<Post> Posts { get; set; }
         public DbSet<PostLike> PostLikes { get; set; }
+        public DbSet<Follow> Follows { get; set; }
 
     }
 }
