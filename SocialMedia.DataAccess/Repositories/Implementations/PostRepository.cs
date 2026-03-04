@@ -31,6 +31,8 @@ namespace SocialMedia.DataAccess.Repositories.Implementations
                 .Include(x => x.User)
                 .ThenInclude(x => x.Profile)
                 .Include(x => x.Comments)
+                .ThenInclude(x=>x.User)
+                .ThenInclude(x=>x.Profile)
                 .Include(x => x.Likes)
                 .Where(x => x.UserId == userId)
                 .OrderByDescending(x => x.CreatedDate)

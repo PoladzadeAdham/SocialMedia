@@ -25,6 +25,7 @@ namespace SocialMedia.Buisness.ServiceRegistration
             services.AddScoped<IPostLikeService, PostLikeService>();
             services.AddScoped<IUserProfileService, UserProfileService>();
             services.AddScoped<IProfileViewService, ProfileViewService>();
+            services.AddScoped<IFollowService, FollowService>();
 
             services.AddAutoMapper(_ => { }, typeof(BuisnessServiceRegistration).Assembly);
 

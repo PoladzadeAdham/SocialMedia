@@ -12,10 +12,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Http;
+using SocialMedia.DataAccess.Repositories.Abstractions;
 
 namespace SocialMedia.Buisness.Services.Implementations
 {
-    public class AuthService(UserManager<AppUser> _userManager, IMapper _mapper, IJwtService _jwtService) : IAuthService
+    public class AuthService(UserManager<AppUser> _userManager, IMapper _mapper, IJwtService _jwtService, IUserProfileRepository _userProfileRepository) : IAuthService
     {
         public async Task<ResultDto<AccessTokenDto>> LoginAsync(LoginDto loginDto)
         {
@@ -96,6 +97,14 @@ namespace SocialMedia.Buisness.Services.Implementations
             var appUser = _mapper.Map<AppUser>(dto);
 
             var result = await _userManager.CreateAsync(appUser, dto.Password);
+
+            UserProfile userProfile = new()
+            {
+                User = appUser,
+            };
+
+            await _userProfileRepository.AddAsync(userProfile);
+            await _userProfileRepository.SaveChangeAsync();
 
             if (!result.Succeeded)
             {

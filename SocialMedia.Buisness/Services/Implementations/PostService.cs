@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Hosting;
 using SocialMedia.Buisness.Dtos;
+using SocialMedia.Buisness.Dtos.CommentDto;
 using SocialMedia.Buisness.Dtos.PostDto;
 using SocialMedia.Buisness.Services.Abstractions;
 using SocialMedia.Core.Entities;
@@ -140,6 +141,21 @@ namespace SocialMedia.Buisness.Services.Implementations
                 CommentCount = post.Comments?.Count() ?? 0,
                 ShareCount = post.ShareCount,
                 CreatedAt = post.CreatedDate,
+
+                Comments = post.Comments
+                .Select(c => new GetCommentDto
+                {
+                    Id = c.Id,
+                    Content = c.Content,
+                    CreatedAt = c.CreatedDate,
+                    User = new PostUserDto
+                    {
+                        Id = c.User.Id,
+                        UserName = c.User.UserName,
+                        ProfileImageUrl = c.User.Profile?.ProfileImageUrl
+                    }
+                })
+                .ToList(),
 
                 User = new PostUserDto
                 {

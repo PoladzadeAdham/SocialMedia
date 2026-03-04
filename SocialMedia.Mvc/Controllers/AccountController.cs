@@ -16,6 +16,33 @@ namespace SocialMedia.Mvc.Controllers
             _httpClient = factory.CreateClient("ApiClient"); // ⭐ çox vacib
         }
 
+        public IActionResult Register()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Register(RegisterDto dto)
+        {
+            if (!ModelState.IsValid)
+                return View(dto);
+
+            var response = await _httpClient.PostAsJsonAsync("api/Auth/Register", dto);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                var error = await response.Content.ReadAsStringAsync();
+
+                ModelState.AddModelError(string.Empty, string.IsNullOrWhiteSpace(error) ? response.ReasonPhrase! : error);
+                return View(dto);
+
+            }
+
+            return RedirectToAction("Login");
+
+        }
+
+
         public IActionResult Login()
         {
             return View();

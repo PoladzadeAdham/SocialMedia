@@ -1,0 +1,249 @@
+﻿@model UpdateUserProfileDto
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body p-0">
+                    <div class="iq-edit-list">
+                        <ul class="iq-edit-profile row nav nav-pills">
+                            <li class="col-md-3 p-0">
+                                <a class="nav-link active" data-bs-toggle="pill" href="#personal-information">
+                                    Personal Information
+                                </a>
+                            </li>
+                            <li class="col-md-3 p-0">
+                                <a class="nav-link" data-bs-toggle="pill" href="#chang-pwd">
+                                    Change Password
+                                </a>
+                            </li>
+                            <li class="col-md-3 p-0">
+                                <a class="nav-link" data-bs-toggle="pill" href="#emailandsms">
+                                    Email and SMS
+                                </a>
+                            </li>
+                            <li class="col-md-3 p-0">
+                                <a class="nav-link" data-bs-toggle="pill" href="#manage-contact">
+                                    Manage Contact
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="iq-edit-list-data">
+                <div class="tab-content">
+                    <div class="tab-pane fade active show" id="personal-information" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between">
+                                <div class="header-title">
+                                    <h4 class="card-title">Personal Information</h4>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <form method="post" enctype="multipart/form-data">
+                                    <div asp-validation-summary="All"></div>
+
+                                    <div class="form-group row align-items-center">
+                                        <div class="col-md-12">
+                                            <div class="profile-img-edit">
+                                                <img class="profile-pic" src="@Model.ProfileImage" alt="profile-pic">
+                                                <div class="p-image">
+                                                    <label asp-for="ProfileImage" class="form-label">ProfileImage:</label>
+                                                    <input asp-for="ProfileImage" class="form-control" />
+                                                    <span asp-validation-for="ProfileImage" class="text-danger"></span>
+                                                </div>
+                                          
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class=" row align-items-center">
+                                        <div class="form-group col-sm-6">
+                                            <label asp-for="CoverImage" class="form-label">CoverImage:</label>
+                                            <input asp-for="CoverImage" class="form-control" />
+                                            <span asp-validation-for="CoverImage" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-sm-6">
+                                            <label asp-for="FirstName" class="form-label">FirstName:</label>
+                                            <input asp-for="FirstName" class="form-control" />
+                                            <span asp-validation-for="FirstName" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-sm-6">
+                                            <label asp-for="LastName" class="form-label">LastName:</label>
+                                            <input asp-for="LastName" class="form-control" />
+                                            <span asp-validation-for="LastName" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-sm-6">
+                                            <label asp-for="City" class="form-label">City:</label>
+                                            <input asp-for="City" class="form-control" />
+                                            <span asp-validation-for="State" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-sm-6">
+                                            <label asp-for="Gender" class="form-label">Gender:</label>
+                                            <input asp-for="Gender" class="form-control" />
+                                            <span asp-validation-for="Gender" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-sm-6">
+                                            <label asp-for="DateOfBirth" class="form-label">DateOfBirth:</label>
+                                            <input asp-for="DateOfBirth" class="form-control" />
+                                            <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-sm-6">
+                                            <label asp-for="MaritalStatus" class="form-label">MaritalStatus:</label>
+                                            <input asp-for="MaritalStatus" class="form-control" />
+                                            <span asp-validation-for="MaritalStatus" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-sm-6">
+                                            <label asp-for="Country" class="form-label">Country:</label>
+                                            <input asp-for="Country" class="form-control" />
+                                            <span asp-validation-for="Country" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-sm-6">
+                                            <label asp-for="State" class="form-label">State:</label>
+                                            <input asp-for="State" class="form-control" />
+                                            <span asp-validation-for="State" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-sm-6">
+                                            <label asp-for="Address" class="form-label">Address:</label>
+                                            <input asp-for="Address" class="form-control" />
+                                            <span asp-validation-for="Address" class="text-danger"></span>
+                                        </div>
+                                       
+                                    </div>
+                                    <button type="submit" class="btn btn-primary me-2">Submit</button>
+                                    <button type="reset" class="btn bg-soft-danger">Cancle</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="chang-pwd" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between">
+                                <div class="iq-header-title">
+                                    <h4 class="card-title">Change Password</h4>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <form>
+                                    <div class="form-group">
+                                        <label for="cpass" class="form-label">Current Password:</label>
+                                        <a href="#" class="float-end">Forgot Password</a>
+                                        <input type="Password" class="form-control" id="cpass" value="">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="npass" class="form-label">New Password:</label>
+                                        <input type="Password" class="form-control" id="npass" value="">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="vpass" class="form-label">Verify Password:</label>
+                                        <input type="Password" class="form-control" id="vpass" value="">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary me-2">Submit</button>
+                                    <button type="reset" class="btn bg-soft-danger">Cancle</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="emailandsms" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between">
+                                <div class="header-title">
+                                    <h4 class="card-title">Email and SMS</h4>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <form>
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-md-3" for="emailnotification">Email Notification:</label>
+                                        <div class="col-md-9 form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked11" checked>
+                                            <label class="form-check-label" for="flexSwitchCheckChecked11">Checked switch checkbox input</label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-md-3" for="smsnotification">SMS Notification:</label>
+                                        <div class="col-md-9 form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked12" checked>
+                                            <label class="form-check-label" for="flexSwitchCheckChecked12">Checked switch checkbox input</label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-md-3" for="npass">When To Email</label>
+                                        <div class="col-md-9">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault12">
+                                                <label class="form-check-label" for="flexCheckDefault12">
+                                                    You have new notifications.
+                                                </label>
+                                            </div>
+                                            <div class="form-check d-block">
+                                                <input class="form-check-input" type="checkbox" value="" id="email02">
+                                                <label class="form-check-label" for="email02">You're sent a direct message</label>
+                                            </div>
+                                            <div class="form-check d-block">
+                                                <input type="checkbox" class="form-check-input" id="email03" checked="">
+                                                <label class="form-check-label" for="email03">Someone adds you as a connection</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-md-3" for="npass">When To Escalate Emails</label>
+                                        <div class="col-md-9">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="" id="email04">
+                                                <label class="form-check-label" for="email04">
+                                                    Upon new order.
+                                                </label>
+                                            </div>
+                                            <div class="form-check d-block">
+                                                <input class="form-check-input" type="checkbox" value="" id="email05">
+                                                <label class="form-check-label" for="email05">New membership approval</label>
+                                            </div>
+                                            <div class="form-check d-block">
+                                                <input type="checkbox" class="form-check-input" id="email06" checked="">
+                                                <label class="form-check-label" for="email06">Member registration</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary me-2">Submit</button>
+                                    <button type="reset" class="btn bg-soft-danger">Cancle</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="manage-contact" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between">
+                                <div class="header-title">
+                                    <h4 class="card-title">Manage Contact</h4>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <form>
+                                    <div class="form-group">
+                                        <label for="cno" class="form-label">Contact Number:</label>
+                                        <input type="text" class="form-control" id="cno" value="001 2536 123 458">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="email" class="form-label">Email:</label>
+                                        <input type="text" class="form-control" id="email" value="Bnijone@demo.com">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="url" class="form-label">Url:</label>
+                                        <input type="text" class="form-control" id="url" value="https://getbootstrap.com">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary me-2">Submit</button>
+                                    <button type="reset" class="btn bg-soft-danger">Cancle</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+      </div>
+    </div>

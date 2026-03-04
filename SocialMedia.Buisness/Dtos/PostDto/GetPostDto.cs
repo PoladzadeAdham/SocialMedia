@@ -1,4 +1,6 @@
-﻿namespace SocialMedia.Buisness.Dtos.PostDto
+﻿using SocialMedia.Buisness.Dtos.CommentDto;
+
+namespace SocialMedia.Buisness.Dtos.PostDto
 {
     public class GetPostDto
     {
@@ -16,6 +18,7 @@
 
         // Post sahibi
         public PostUserDto User { get; set; }
+        public ICollection<GetCommentDto> Comments { get; set; } = new List<GetCommentDto>();
 
     }
 }

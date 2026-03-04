@@ -8,9 +8,7 @@ using SocialMedia.DataAccess.Context;
 using SocialMedia.DataAccess.DataInitializer;
 using SocialMedia.DataAccess.Interceptors;
 using SocialMedia.DataAccess.Repositories.Abstractions;
-using SocialMedia.DataAccess.Repositories.Abstractions.Generic;
 using SocialMedia.DataAccess.Repositories.Implementations;
-using SocialMedia.DataAccess.Repositories.Implementations.Generic;
 
 namespace SocialMedia.DataAccess.ServiceRegistration
 {

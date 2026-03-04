@@ -7,8 +7,8 @@ namespace SocialMedia.Core.Entities
     {
         // Profile məlumatları
         public string Fullname { get; set; }
-        public string RefreshToken { get; set; }
-        public DateTime RefreshTokenExpiredDate { get; set; }
+        public string? RefreshToken { get; set; }
+        public DateTime? RefreshTokenExpiredDate { get; set; }
 
         // 1-1 relation
         public UserProfile Profile { get; set; }
