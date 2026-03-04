@@ -9,9 +9,6 @@ using SocialMedia.Core.Entities;
 using SocialMedia.Core.Enums;
 using System.Security.Claims;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Http;
 using SocialMedia.DataAccess.Repositories.Abstractions;
 
 namespace SocialMedia.Buisness.Services.Implementations

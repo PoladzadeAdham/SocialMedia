@@ -639,10 +639,12 @@
                                                     </div>
                                                 </a>
                                                 <div class="d-inline-block w-100 text-center p-3">
-                                                    <a class="btn btn-primary iq-sign-btn" href="../dashboard/sign-in.html" role="button">
-                                                        Sign
-                                                        out<i class="ri-login-box-line ms-2"></i>
-                                                    </a>
+                                                <form asp-action="Logout" asp-controller="Account" method="post">
+                                                    <button type="submit" class="btn btn-primary iq-sign-btn">
+                                                        Sign out
+                                                        <i class="ri-login-box-line ms-2"></i>
+                                                    </button>
+                                                </form>
                                                 </div>
                                             </div>
                                         </div>

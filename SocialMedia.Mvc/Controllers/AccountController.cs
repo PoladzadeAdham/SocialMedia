@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using SocialMedia.Buisness.Dtos;
 using SocialMedia.Buisness.Dtos.TokenDto;
 using SocialMedia.Buisness.Dtos.UserDto;
@@ -22,6 +23,13 @@ namespace SocialMedia.Mvc.Controllers
         }
 
         [HttpPost]
+        public IActionResult Logout()
+        {
+            Response.Cookies.Delete("AccessToken");
+            return RedirectToAction("Login");
+        }
+
+        [HttpPost]
         public async Task<IActionResult> Register(RegisterDto dto)
         {
             if (!ModelState.IsValid)
@@ -42,7 +50,7 @@ namespace SocialMedia.Mvc.Controllers
 
         }
 
-
+        [AllowAnonymous]
         public IActionResult Login()
         {
             return View();
