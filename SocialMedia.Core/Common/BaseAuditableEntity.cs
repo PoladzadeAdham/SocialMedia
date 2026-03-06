@@ -9,6 +9,7 @@
         public DateTime? DeletedDate { get; set; }
         public string? DeletedBy { get; set; } = string.Empty;
         public bool IsDeleted { get; set; } = false;
+        public bool IsHardDeleted { get; set; }
 
     }
 }

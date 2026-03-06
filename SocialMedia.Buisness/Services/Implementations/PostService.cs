@@ -11,6 +11,62 @@ namespace SocialMedia.Buisness.Services.Implementations
 {
     public class PostService(IPostRepository _postRepository, ICloudinaryService _cloudinaryServcice) : IPostService
     {
+        public async Task<ResultDto<IEnumerable<GetPostDto>>> GetPostsByUserName(string username)
+        {
+            var posts = await _postRepository.GetPostsByUsername(username);
+
+            posts = posts.OrderByDescending(p => p.CreatedDate).ToList();
+
+            if (posts == null || !posts.Any())
+                return new ResultDto<IEnumerable<GetPostDto>>()
+                {
+                    StatusCode = 404,
+                    IsSucced = false,
+                    Message = "Post tapılmadı"
+                };
+
+            var dtos = posts.Select(post => new GetPostDto
+            {
+                Id = post.Id,
+                Content = post.Content,
+                ImageUrl = post.ImageUrl,
+                LikeCount = post.Likes?.Count() ?? 0,
+                CommentCount = post.Comments?.Count() ?? 0,
+                ShareCount = post.ShareCount,
+                CreatedAt = post.CreatedDate,
+
+                Comments = post.Comments
+                .Select(c => new GetCommentDto
+                {
+                    Id = c.Id,
+                    Content = c.Content,
+                    CreatedAt = c.CreatedDate,
+                    User = new PostUserDto
+                    {
+                        Id = c.User.Id,
+                        UserName = c.User.UserName,
+                        ProfileImageUrl = c.User.Profile?.ProfileImageUrl
+                    }
+                })
+                .ToList(),
+
+                User = new PostUserDto
+                {
+                    Id = post.User.Id,
+                    UserName = post.User.UserName,
+                    ProfileImageUrl = post.User.Profile?.ProfileImageUrl
+                }
+            }).ToList();
+
+            return new ResultDto<IEnumerable<GetPostDto>>
+            {
+                Data = dtos,
+                StatusCode = 200,
+                IsSucced = true
+            };
+        }
+
+
         public async Task<ResultDto> CreatePostAsync(CreatePostDto dto, string userId)
         {
             if (string.IsNullOrWhiteSpace(dto.Content))

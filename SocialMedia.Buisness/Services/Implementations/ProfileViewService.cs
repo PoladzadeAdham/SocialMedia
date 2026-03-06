@@ -27,6 +27,52 @@ namespace SocialMedia.Buisness.Services.Implementations
             _userManager = userManager;
         }
 
+
+        public async Task<ResultDto<ProfileHeaderDto>> GetProfileHeaderByUsernameAsync(string username)
+        {
+            var user = await _userManager.FindByNameAsync(username);
+
+            if (user == null)
+            {
+                return new ResultDto<ProfileHeaderDto>
+                {
+                    StatusCode = 404,
+                    IsSucced = false,
+                    Message = "User not found"
+                };
+            }
+
+            var profile = await _profileRepo.GetByUserId(user.Id);
+
+            var postsCount = await _postRepo.CountAsync(x => x.UserId == user.Id);
+            var followersCount = await _followRepo.CountAsync(x => x.FollowingId == user.Id);
+            var followingCount = await _followRepo.CountAsync(x => x.FollowerId == user.Id);
+
+            var result = new ProfileHeaderDto
+            {
+                FullName = user.Fullname,
+                ProfileImageUrl = profile.ProfileImageUrl,
+                CoverImageUrl = profile.CoverImageUrl,
+
+                PostsCount = postsCount,
+                FollowersCount = followersCount,
+                FollowingCount = followingCount,
+
+                FacebookUrl = profile.FacebookUrl,
+                TwitterUrl = profile.TwitterUrl,
+                InstagramUrl = profile.InstagramUrl,
+                YouTubeUrl = profile.YouTubeUrl,
+                Username = user.UserName,
+            };
+
+            return new ResultDto<ProfileHeaderDto>
+            {
+                Data = result,
+                StatusCode = 200,
+                IsSucced = true
+            };
+        }
+
         public async Task<ResultDto<ProfileHeaderDto>> 
             GetProfileHeaderAsync(string userId)
         {

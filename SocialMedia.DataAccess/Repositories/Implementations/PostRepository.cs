@@ -14,6 +14,20 @@ namespace SocialMedia.DataAccess.Repositories.Implementations
             _context = context;
         }
 
+        public async Task<IEnumerable<Post>> GetPostsByUsername(string username)
+        {
+            return await _context.Posts
+                .Include(x => x.User)
+                .ThenInclude(x => x.Profile)
+                .Include(x => x.Comments)
+                .ThenInclude(x => x.User)
+                .ThenInclude(x=>x.Profile)
+                .Include(x => x.Likes)
+                .Where(x => x.User.UserName == username)
+                .ToListAsync();
+        }
+
+
         public async Task<Post?> GetPostById(Guid id)
         {
             return await _context.Posts

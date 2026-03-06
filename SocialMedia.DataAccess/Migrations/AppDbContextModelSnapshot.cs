@@ -261,6 +261,9 @@ namespace SocialMedia.DataAccess.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsHardDeleted")
+                        .HasColumnType("bit");
+
                     b.Property<Guid>("PostId")
                         .HasColumnType("uniqueidentifier");
 
@@ -312,6 +315,9 @@ namespace SocialMedia.DataAccess.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsHardDeleted")
                         .HasColumnType("bit");
 
                     b.Property<string>("UpdatedBy")
@@ -367,6 +373,9 @@ namespace SocialMedia.DataAccess.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsHardDeleted")
+                        .HasColumnType("bit");
+
                     b.Property<int>("LikeCount")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
@@ -415,6 +424,9 @@ namespace SocialMedia.DataAccess.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsHardDeleted")
                         .HasColumnType("bit");
 
                     b.Property<Guid>("PostId")
@@ -496,6 +508,9 @@ namespace SocialMedia.DataAccess.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsHardDeleted")
                         .HasColumnType("bit");
 
                     b.Property<string>("Languages")

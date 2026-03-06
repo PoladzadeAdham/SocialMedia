@@ -8,6 +8,7 @@ namespace SocialMedia.DataAccess.Repositories.Abstractions
         Task<Post?> GetPostById(Guid id);
         Task<IEnumerable<Post>> GetPostsByUserIdAsync(string userId);
         Task<IEnumerable<Post>> GetAllPostAsync();
+        Task<IEnumerable<Post>> GetPostsByUsername(string username);
     }
 }
 

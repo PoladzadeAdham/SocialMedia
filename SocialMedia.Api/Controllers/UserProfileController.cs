@@ -13,6 +13,18 @@ namespace SocialMedia.Api.Controllers
     public class UserProfileController(IUserProfileService _userProfileService, IProfileViewService _profileViewService) : ControllerBase
     {
 
+        [HttpGet("all-profiles")]
+        public async Task<IActionResult> GetAllProfiles()
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var result = await _userProfileService.GetAllProfilesAsync(userId);
+
+            if (!result.IsSucced)
+                return NotFound(new { message = result.Message });
+
+            return Ok(result);
+        }
+
         [HttpGet("header")]
         public async Task<IActionResult> GetProfileHeader()
         {
@@ -20,6 +32,15 @@ namespace SocialMedia.Api.Controllers
             var result = await _profileViewService.GetProfileHeaderAsync(userId);
 
             return StatusCode(result.StatusCode, result);
+        }
+
+        [HttpGet("header-by-username")]
+        public async Task<IActionResult> GetProfileHeaderByUsername(string username)
+        {
+            var result = await _profileViewService.GetProfileHeaderByUsernameAsync(username);
+
+            return StatusCode(result.StatusCode, result);
+
         }
 
         [HttpGet]

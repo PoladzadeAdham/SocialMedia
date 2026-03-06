@@ -12,6 +12,7 @@ namespace SocialMedia.Buisness.Services.Abstractions
         Task<ResultDto> UpdatePostAsync(UpdatePostDto dto);
         Task<ResultDto> DeletePostAsync(Guid id);
         Task<ResultDto<IEnumerable<GetPostDto>>> GetPostsByUserId(string userId);
+        Task<ResultDto<IEnumerable<GetPostDto>>> GetPostsByUserName(string username);
 
     }
 }

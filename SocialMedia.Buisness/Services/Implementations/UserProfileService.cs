@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Hosting;
 using SocialMedia.Buisness.Dtos;
 using SocialMedia.Buisness.Dtos.UserProfileDto;
@@ -6,10 +7,11 @@ using SocialMedia.Buisness.Exceptions;
 using SocialMedia.Buisness.Services.Abstractions;
 using SocialMedia.Core.Entities;
 using SocialMedia.DataAccess.Repositories.Abstractions;
+using SocialMedia.DataAccess.Repositories.Implementations;
 
 namespace SocialMedia.Buisness.Services.Implementations
 {
-    public class UserProfileService(IUserProfileRepository _userProfileRepository, ICloudinaryService _cloudinaryService, UserManager<AppUser> _userManager) : IUserProfileService
+    public class UserProfileService(IUserProfileRepository _userProfileRepository, ICloudinaryService _cloudinaryService, UserManager<AppUser> _userManager, IFollowRepository _followRepository) : IUserProfileService
     {
         public async Task<ResultDto<UpdateAccountSettingsDto>> GetAccountSettingsAsync(string userId)
         {
@@ -196,6 +198,58 @@ namespace SocialMedia.Buisness.Services.Implementations
             };
 
         }
+
+
+        public async Task<ResultDto<IEnumerable<ProfileHeaderDto>>> GetAllProfilesAsync(string currentUserId)
+        {
+            // 1️⃣ Bütün profilləri gətiririk
+            var profiles = await _userProfileRepository.GetAll().ToListAsync();
+
+            if (profiles == null || !profiles.Any())
+                return new ResultDto<IEnumerable<ProfileHeaderDto>>
+                {
+                    Data = Enumerable.Empty<ProfileHeaderDto>(),
+                    StatusCode = 404,
+                    IsSucced = false,
+                    Message = "Heç bir profil tapılmadı"
+                };
+
+            // 2️⃣ ProfileHeaderDto-ya map edirik
+            var profileHeaders = new List<ProfileHeaderDto>();
+
+            foreach (var profile in profiles)
+            {
+                var user = await _userManager.FindByIdAsync(profile.UserId);
+
+                if (user != null)
+                {
+                    // Cari istifadəçi bu useri izləyirmi?
+                    bool isFollowed = await _followRepository.IsFollowingAsync(currentUserId, profile.UserId);
+
+                    profileHeaders.Add(new ProfileHeaderDto
+                    {
+                        Id = profile.UserId, // follow/unfollow üçün lazım olacaq
+                        Username = user.UserName,
+                        FullName = $"{profile.FirstName} {profile.LastName}",
+                        ProfileImageUrl = profile.ProfileImageUrl,
+                        CoverImageUrl = profile.CoverImageUrl,
+                        FacebookUrl = profile.FacebookUrl,
+                        TwitterUrl = profile.TwitterUrl,
+                        InstagramUrl = profile.InstagramUrl,
+                        YouTubeUrl = profile.YouTubeUrl,
+                        IsFollowedByCurrentUser = isFollowed
+                    });
+                }
+            }
+
+            return new ResultDto<IEnumerable<ProfileHeaderDto>>
+            {
+                Data = profileHeaders,
+                StatusCode = 200,
+                IsSucced = true
+            };
+        }
+
 
         public async Task<ResultDto> UpdateProfileAsync(string userId, UpdateUserProfileDto dto)
         {

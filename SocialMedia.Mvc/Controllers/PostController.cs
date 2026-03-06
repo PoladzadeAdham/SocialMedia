@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using SocialMedia.Buisness.Dtos.CommentDto;
 using SocialMedia.Buisness.Dtos.PostDto;
 
 namespace SocialMedia.Mvc.Controllers
@@ -11,6 +12,29 @@ namespace SocialMedia.Mvc.Controllers
         {
             _httpClient = factory.CreateClient("ApiClient"); // ⭐ çox vacib
         }
+
+        [HttpPost]
+        public async Task<IActionResult> AddComment(CreateCommentDto dto, string username)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(dto);
+            }
+
+            var response = await _httpClient.PostAsJsonAsync("api/Comment", dto);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                var error = await response.Content.ReadAsStringAsync();
+                ModelState.AddModelError("", error);
+                return View(dto);
+            }
+
+            // Burada redirect edirik - HƏMİ profile page-də qalır
+            return RedirectToAction("Index", "Profile", new { username = username });
+
+        }
+
 
         [HttpPost]
         public async Task<IActionResult> DeletePost(Guid id)

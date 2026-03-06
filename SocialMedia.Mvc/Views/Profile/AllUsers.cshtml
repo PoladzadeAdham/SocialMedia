@@ -1,0 +1,33 @@
+﻿@model IEnumerable<SocialMedia.Buisness.Dtos.UserProfileDto.ProfileHeaderDto>
+
+@{
+    ViewData["Title"] = "All Users";
+}
+
+<div class="container mt-4">
+    <h3>All Users</h3>
+
+    <div class="row">
+        @foreach (var user in Model)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body d-flex align-items-center">
+                        <img src="@user.ProfileImageUrl" class="rounded-circle me-3" style="width:50px; height:50px;" alt="Profile Image" />
+                        <div class="flex-grow-1">
+                            <h5 class="card-title mb-0">@user.Username</h5>
+                        </div>
+
+                        <form asp-action="ToggleFollow" method="post" class="d-inline">
+                            <input type="hidden" name="userId" value="@user.Id" />
+                            <input type="hidden" name="returnUrl" value="@Context.Request.Path + @Context.Request.QueryString" />
+                            <button type="submit" class="btn btn-sm @(user.IsFollowedByCurrentUser ? "btn-danger" : "btn-primary")">
+                                @(user.IsFollowedByCurrentUser ? "Unfollow" : "Follow")
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

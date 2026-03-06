@@ -17,6 +17,7 @@ namespace SocialMedia.Buisness.Services.Abstractions
         Task<ResultDto> UpdateSocialMediaAsync(string userId, UpdateSocialMediaDto dto);
         Task<ResultDto<UpdateAccountSettingsDto>> GetAccountSettingsAsync(string userId);
         Task<ResultDto<UpdateSocialMediaDto>> GetSocialMediaAsync(string userId);
+        Task<ResultDto<IEnumerable<ProfileHeaderDto>>> GetAllProfilesAsync(string currentUserId);
 
     }
 }

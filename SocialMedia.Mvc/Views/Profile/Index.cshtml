@@ -165,7 +165,7 @@
                                             <h4 class="card-title">Friends</h4>
                                         </div>
                                         <div class="card-header-toolbar d-flex align-items-center">
-                                            <p class="m-0"><a href="javacsript:void();">Add New </a></p>
+                                            <p class="m-0"><a asp-action="AllUsers" asp-controller="Profile" >Add New </a></p>
                                         </div>
                                     </div>
                                     <div class="card-body">
@@ -462,8 +462,9 @@
                                                                             <div class="dropdown-menu py-2">
                                                                                 <form asp-action="ToggleLike" method="post" class="d-inline">
                                                                                     <input type="hidden" name="postId" value="@post.Id" />
+                                                                                    <input type="hidden" name="username" value="@ViewBag.ProfileHeader?.Username" />
                                                                                     <button type="submit" class="btn btn-link p-0 me-2" title="Like">
-                                                                                        <img src="../assets/images/icon/01.png" class="img-fluid" alt="">
+                                                                                        <img src="../assets/images/icon/01.png" class="img-fluid" alt="Like">
                                                                                     </button>
                                                                                 </form>
                                                                                 <a class="me-2" href="#" data-bs-toggle="tooltip" data-bs-placement="top" title="Love"><img src="../assets/images/icon/02.png" class="img-fluid" alt=""></a>
@@ -560,14 +561,32 @@
                                                             </div>
                                                         </li> *@
                                                         </ul>
-                                                        <form class="comment-text d-flex align-items-center mt-3" action="javascript:void(0);">
-                                                            <input type="text" class="form-control rounded" placeholder="Enter Your Comment">
-                                                            <div class="comment-attagement d-flex">
-                                                                <a href="#"><i class="ri-link me-3"></i></a>
-                                                                <a href="#"><i class="ri-user-smile-line me-3"></i></a>
-                                                                <a href="#"><i class="ri-camera-line me-3"></i></a>
+                                                        <form class="comment-text d-flex align-items-center mt-3"
+                                                              asp-action="AddComment"
+                                                              asp-controller="Post"
+                                                              method="post">
+
+                                                            <!-- Post Id -->
+                                                            <input type="hidden" name="PostId" value="@post.Id" />
+                                                            <input type="hidden" name="username" value="@ViewBag.ProfileHeader?.Username" /> <!-- bu çox vacibdir -->
+                                                            <!-- Comment text -->
+                                                            <input type="text"
+                                                                   name="Content"
+                                                                   class="form-control rounded"
+                                                                   placeholder="Enter Your Comment">
+
+                                                            <!-- Submit -->
+                                                            <div class="comment-attagement d-flex ms-2">
+                                                                <button type="submit" style="border:none;background:none;">
+                                                                    <i class="ri-send-plane-fill"></i>
+                                                                </button>
                                                             </div>
+
                                                         </form>
+
+
+                                                   
+
                                                     </div>
                                                 </div>
 
@@ -3516,3 +3535,5 @@
     </div>
               </div>
             </div>
+
+

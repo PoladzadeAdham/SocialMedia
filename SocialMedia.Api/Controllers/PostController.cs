@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using SocialMedia.Buisness.Dtos.PostDto;
 using SocialMedia.Buisness.Services.Abstractions;
@@ -12,6 +11,14 @@ namespace SocialMedia.Api.Controllers
     [ApiController]
     public class PostController(IPostService _postService) : ControllerBase
     {
+        [HttpGet("posts-by-username/{username}")]
+        public async Task<IActionResult> GetPostByUsername(string username)
+        {
+            var result = await _postService.GetPostsByUserName(username);
+
+            return StatusCode(result.StatusCode, result);
+        }
+
         [HttpPost]
         public async Task<IActionResult> Create([FromForm] CreatePostDto dto)
         {

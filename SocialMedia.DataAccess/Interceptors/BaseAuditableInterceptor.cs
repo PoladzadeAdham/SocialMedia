@@ -37,6 +37,10 @@ namespace SocialMedia.DataAccess.Interceptors
                             entry.Entity.UpdatedDate = DateTime.UtcNow;
                             break;
                         case EntityState.Deleted:
+
+                            if (entry.Entity.IsHardDeleted)
+                                break;
+
                             entry.Entity.DeletedDate = DateTime.UtcNow;
                             entry.Entity.IsDeleted = true;
                             entry.State = EntityState.Modified;

@@ -62,6 +62,7 @@ namespace SocialMedia.Buisness.Services.Implementations
             if (follow == null)
                 throw new NotFoundException("Follow not found.");
 
+            follow.IsHardDeleted = true;
             _followRepository.Delete(follow);
             await _followRepository.SaveChangeAsync();
 
