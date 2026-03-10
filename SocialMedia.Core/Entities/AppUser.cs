@@ -20,6 +20,8 @@ namespace SocialMedia.Core.Entities
         public ICollection<Follow> Followers { get; set; }
         public ICollection<Follow> Following { get; set; }
         //public ICollection<GroupMember> GroupMemberships { get; set; }
+        public ICollection<AppUserChat> AppUserChats { get; set; } = [];
+        public ICollection<Message> Messages { get; set; } = [];
 
     }
 }

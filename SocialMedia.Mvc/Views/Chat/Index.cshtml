@@ -1,0 +1,503 @@
+﻿@model List<ChatGetVM>
+
+<link rel="shortcut icon" href="~/assets/images/favicon.ico" />
+<link rel="stylesheet" href="~/assets/css/libs.min.css">
+<link rel="stylesheet" href="~/assets/css/socialv.css?v=4.0.0">
+<link rel="stylesheet" href="~/assets/vendor/fortawesome/fontawesome-free/css/all.min.css">
+<link rel="stylesheet" href="~/assets/vendor/remixicon/fonts/remixicon.css">
+<link rel="stylesheet" href="~/assets/vendor/vanillajs-datepicker/dist/css/datepicker.min.css">
+<link rel="stylesheet" href="~/assets/vendor/font-awesome-line-awesome/css/all.min.css">
+<link rel="stylesheet" href="~/assets/vendor/line-awesome/dist/line-awesome/css/line-awesome.min.css">
+
+
+@* @{
+    Layout = "";
+} *@
+
+@{
+    ViewData["Title"] = "Chats";
+    var selectedChat = Model?.FirstOrDefault();
+    var selectedChatId = selectedChat?.Id;
+}
+
+<div class="d-flex justify-content-between align-items-center p-3 border-bottom bg-white">
+
+    <a asp-controller="Profile" asp-action="Index" class="btn btn-outline-primary">
+        <i class="fas fa-arrow-left"></i> Back to Profile
+    </a>
+
+    <h5 class="mb-0">Messages</h5>
+
+</div>
+
+<div class="container-fluid h-100" style="height: 100vh;">
+    <div class="row h-100">
+        <!-- Sidebar - Chat List -->
+        <div class="col-lg-3 border-end bg-light" style="overflow-y: auto; height: 100vh;">
+            <div class="p-3 border-bottom">
+                <h5 class="mb-3">Chats</h5>
+                <div class="input-group input-group-sm">
+                    <input type="text" class="form-control" id="searchChats" placeholder="Search chats..." />
+                    <button class="btn btn-outline-secondary" type="button">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="list-group list-group-flush">
+                @if (Model?.Count == 0)
+                {
+                    <div class="p-3 text-center text-muted">
+                        <small>No chats available</small>
+                    </div>
+                }
+                else
+                {
+                    @foreach (var chat in Model ?? [])
+                    {
+                        <a href="@Url.Action("Index", "Chat", new { id = chat.Id })"
+                           class="list-group-item list-group-item-action @(selectedChatId == chat.Id ? "active" : "")"
+                           style="cursor: pointer;">
+                            <div class="d-flex gap-2 align-items-center">
+                                @if (!string.IsNullOrEmpty(chat.ImagePath))
+                                {
+                                    <img src="@chat.ImagePath" alt="@chat.Name" class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;" />
+                                }
+                                else
+                                {
+                                    <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; color: white;">
+                                        <i class="fas fa-comments"></i>
+                                    </div>
+                                }
+                                <div style="flex: 1; min-width: 0;">
+                                    <h6 class="mb-1 text-truncate" style="color: black;">@chat.Name</h6>
+                                    @{
+                                        var lastMessage = chat.Messages?.OrderByDescending(m => m.SentAt).FirstOrDefault();
+                                    }
+                                    @if (lastMessage != null)
+                                    {
+                                        <small class="text-muted text-truncate d-block">
+                                            <strong>@lastMessage.AppUserFullName:</strong> @lastMessage.Content
+                                        </small>
+                                    }
+                                    else
+                                    {
+                                        <small class="text-muted">No messages yet</small>
+                                    }
+                                </div>
+                            </div>
+                        </a>
+                    }
+                }
+            </div>
+        </div>
+
+        <!-- Chat View -->
+        <div class="col-lg-9 d-flex flex-column" style="height: 100vh; overflow: hidden;">
+            @if (selectedChat != null)
+            {
+                <br />
+                <!-- Chat Header -->
+                <div class="chat-header border-bottom p-3">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center gap-3">
+                            @if (!string.IsNullOrEmpty(selectedChat.ImagePath))
+                            {
+                                <img src="@selectedChat.ImagePath" alt="@selectedChat.Name" class="rounded-circle" style="width: 50px; height: 50px; object-fit: cover; border: 3px solid white;" />
+                            }
+                            else
+                            {
+                                <div class="bg-white rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; color: #667eea; font-size: 24px;">
+                                    <i class="fas fa-comments"></i>
+                                </div>
+                            }
+                            <div>
+                                <h5 class="mb-0" style="color: white;">@selectedChat.Name</h5>
+                                <small style="opacity: 0.9; color: white;">@selectedChat.AppUserChats?.Count members</small>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-light btn-sm" title="More options">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div id="messagesContainer" class="flex-grow-1" style="background-color: #f8f9fa; overflow-y: auto; overflow-x: hidden;">
+                    @if (selectedChat.Messages?.Count == 0)
+                    {
+                        <div class="text-center text-muted py-5">
+                            <i class="fas fa-comments" style="font-size: 3rem; opacity: 0.3;"></i>
+                            <p class="mt-3">No messages yet. Start the conversation!</p>
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var message in selectedChat?.Messages?.OrderBy(x => x.SentAt).ToList() ?? [])
+                        {
+                            <partial name="_messageDetailPartial" model="@message"></partial>
+                        }
+                    }
+                </div>
+
+                <!-- Message Input -->
+                <div class="border-top p-3 bg-white">
+                    <form asp-action="SendMessage" method="post" id="messageForm" class="d-flex gap-2 align-items-end">
+                        <input type="hidden" name="chatId" value="@selectedChat?.Id" />
+
+                        <div class="flex-grow-1">
+                            <textarea class="form-control"
+                                      id="messageInput"
+                                      name="content"
+                                      placeholder="Type your message... (Shift+Enter for new line)"
+                                      rows="1"
+                                      style="resize: none; max-height: 120px; overflow-y: auto;"
+                                      required></textarea>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-secondary" id="attachBtn" title="Attach file">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <button type="submit" class="btn btn-primary" id="sendBtn" title="Send message (Ctrl+Enter)">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            }
+            else
+            {
+                <!-- No Chat Selected -->
+                <div class="d-flex align-items-center justify-content-center h-100 text-muted">
+                    <div class="text-center">
+                        <i class="fas fa-comments" style="font-size: 5rem; opacity: 0.3;"></i>
+                        <p class="mt-3">Select a chat to start messaging</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container-fluid {
+        padding: 0;
+        margin: 0;
+    }
+
+    .row {
+        margin: 0;
+    }
+
+    .col-lg-3, .col-lg-9 {
+        padding: 0;
+    }
+
+    .col-lg-9 {
+        height: 100vh;
+    }
+
+    /* Sidebar Styles */
+    .list-group-item {
+        border-left: 3px solid transparent;
+        transition: all 0.3s ease;
+        border-radius: 0;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+        .list-group-item:hover {
+            background-color: #f0f0f0;
+            border-left-color: #0d6efd;
+        }
+
+        .list-group-item.active {
+            border-left-color: #0d6efd;
+            background-color: #e7f1ff;
+            border-right: none;
+        }
+
+            .list-group-item.active:hover {
+                background-color: #d1e7ff;
+            }
+
+    /* Messages Container */
+    #messagesContainer {
+        background-color: #f8f9fa;
+        min-height: 0;
+        padding: 1rem;
+    }
+
+    /* Message Bubbles */
+    .mb-3 {
+        animation: slideIn 0.3s ease-in-out;
+    }
+
+    @@keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .message-bubble {
+        max-width: 70%;
+        word-wrap: break-word;
+    }
+
+    /* Textarea Focus */
+    #messageInput:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+    }
+
+    /* Button Styles */
+    .btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .btn-outline-secondary:hover {
+        background-color: #f8f9fa;
+    }
+
+    /* Responsive adjustments */
+    @@media (max-width: 768px) {
+        .col-lg-3 {
+            display: none;
+        }
+
+        .col-lg-9 {
+            width: 100%;
+            max-width: 100%;
+        }
+    }
+
+    /* Chat header */
+    .chat-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+        color: white;
+        border-bottom: 1px solid #764ba2 !important;
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 3px;
+    }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+</style>
+
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script>
+        // Auto-scroll to latest message
+        function scrollToBottom() {
+            const messagesContainer = document.getElementById('messagesContainer');
+            if (messagesContainer) {
+                setTimeout(() => {
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }, 0);
+            }
+        }
+
+        // Initial scroll on page load
+        scrollToBottom();
+
+        // Search chats functionality
+        document.getElementById('searchChats')?.addEventListener('input', function (e) {
+            const searchTerm = e.target.value.toLowerCase();
+            document.querySelectorAll('.list-group-item').forEach(item => {
+                const chatName = item.textContent.toLowerCase();
+                item.style.display = chatName.includes(searchTerm) ? '' : 'none';
+            });
+        });
+
+        // Message input enhanced functionality
+        const messageInput = document.getElementById('messageInput');
+        const messageForm = document.getElementById('messageForm');
+        const sendBtn = document.getElementById('sendBtn');
+        const attachBtn = document.getElementById('attachBtn');
+
+        // Auto-resize textarea as user types
+        if (messageInput) {
+            messageInput.addEventListener('input', function () {
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+            });
+
+            // Send message on Ctrl+Enter or Cmd+Enter
+            messageInput.addEventListener('keydown', function (e) {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    sendBtn.click();
+                }
+                // Allow Shift+Enter for new line
+                if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
+                    e.preventDefault();
+                    sendBtn.click();
+                }
+            });
+
+            // Focus on textarea when page loads
+            messageInput.focus();
+
+            // Disable send button if textarea is empty
+            messageInput.addEventListener('input', function () {
+                sendBtn.disabled = !this.value.trim();
+            });
+        }
+
+        // Attach file button functionality
+        if (attachBtn) {
+            attachBtn.addEventListener('click', function () {
+                // Create hidden file input
+                const fileInput = document.createElement('input');
+                fileInput.type = 'file';
+                fileInput.multiple = true;
+                fileInput.accept = 'image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt';
+
+                fileInput.addEventListener('change', function (e) {
+                    if (e.target.files.length > 0) {
+                        // Show preview or handle file selection
+                        const fileNames = Array.from(e.target.files).map(f => f.name).join(', ');
+                        console.log('Files selected:', fileNames);
+                        // You can add file preview or direct upload logic here
+                    }
+                });
+
+                fileInput.click();
+            });
+        }
+
+        // Add visual feedback when sending
+        if (messageForm) {
+            messageForm.addEventListener('submit', function (e) {
+
+                e.preventDefault();
+                sendBtn.disabled = true;
+                sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+
+                var formData = new FormData(messageForm);
+                const messagesContainer = document.getElementById('messagesContainer');
+
+                fetch("/Chat/SendMessage", {
+                    method: "POST",
+                    body: formData
+                }).then(res => res.text()).then(data => {
+                    console.log(data);
+
+                    messagesContainer.innerHTML += data; // Append new message to container
+                    sendBtn.disabled = false;
+                    sendBtn.innerHTML = '<i class="fas fa-paper-plane"></i>';
+                    messageInput.value = '';
+                    messageInput.style.height = 'auto';
+
+                    // Scroll to bottom after adding new message
+                    scrollToBottom();
+                }).catch(err => {
+                    console.error('Error sending message:', err);
+                    sendBtn.disabled = false;
+                    sendBtn.innerHTML = '<i class="fas fa-paper-plane"></i>';
+                });
+
+            });
+        }
+    </script>
+}
+
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+<script>
+
+    const messagesArea = document.getElementById('messagesContainer');
+
+         function scrollToBottom() {
+                if (messagesArea) {
+                    setTimeout(() => {
+                        messagesArea.scrollTop = messagesArea.scrollHeight;
+                    }, 0);
+                }
+            }
+
+
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/chatHub")
+            .build();
+
+        connection.on("ReceiveMessage", (message) => {
+            console.log(message);
+
+                const date = new Date(message.sentAt);
+
+        const time = date.toLocaleTimeString("en-GB", {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        });
+
+                messagesArea.innerHTML+= `
+                    <div class="mb-3">
+            <div class="d-flex gap-2 mb-1 align-items-center">
+                <strong class="text-dark">${message.appUserFullName}</strong>
+                <small class="text-muted" title="${time}">
+                    ${time}
+                </small>
+            </div>
+            <div class="p-3 rounded Model-bubble" style="background-color: white; border: 1px solid #e9ecef; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+                <p class="mb-0">${message.content}</p>
+            </div>
+        </div>
+
+                `;
+
+                scrollToBottom();
+
+
+        });
+
+        // connection.on("ReceiveNotification", (message) => {
+        //     alert(`Notification: ${message}`);
+
+
+        // });
+
+        connection.start().catch(err => console.error(err));
+
+        // function sendMessage() {
+        //     const user = document.getElementById("userInput").value;
+        //     const message = document.getElementById("messageInput").value;
+        //     connection.invoke("SendMessage", user, message).catch(err => console.error(err));
+        // }
+
+        // function sendNotification() {
+        //     const message = document.getElementById("messageInput").value;
+        //     connection.invoke("SendNotification", message).catch(err => console.error(err));
+        // }
+</script>

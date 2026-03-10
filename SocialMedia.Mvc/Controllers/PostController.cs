@@ -14,20 +14,19 @@ namespace SocialMedia.Mvc.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> AddComment(CreateCommentDto dto, string username)
+        public async Task<IActionResult> AddComment(CreateCommentDto dto, string username = "")
         {
             if (!ModelState.IsValid)
             {
-                return View(dto);
+                return RedirectToAction("Index", "Profile", new { username = username });
             }
 
             var response = await _httpClient.PostAsJsonAsync("api/Comment", dto);
 
             if (!response.IsSuccessStatusCode)
             {
-                var error = await response.Content.ReadAsStringAsync();
-                ModelState.AddModelError("", error);
-                return View(dto);
+                TempData["Error"] = "Comment əlavə olunmadı";
+                return RedirectToAction("Index", "Profile", new { username = username });
             }
 
             // Burada redirect edirik - HƏMİ profile page-də qalır

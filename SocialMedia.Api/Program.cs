@@ -1,5 +1,6 @@
 
 using Microsoft.OpenApi.Models;
+using SocialMedia.Api.Hubs;
 using SocialMedia.Api.Middlewares;
 using SocialMedia.Buisness.ServiceRegistration;
 using SocialMedia.DataAccess.Abstractions;
@@ -20,6 +21,11 @@ namespace SocialMedia.Api
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddHttpContextAccessor();
+
+            builder.Services.AddSignalR(opt =>
+            {
+                opt.EnableDetailedErrors = true;
+            });
 
             builder.Services.AddSwaggerGen(c =>
             {
@@ -76,6 +82,8 @@ namespace SocialMedia.Api
             }
 
             app.UseHttpsRedirection();
+
+            app.MapHub<ChatHub>("/chatHub");
 
             app.UseAuthentication();
             app.UseAuthorization();

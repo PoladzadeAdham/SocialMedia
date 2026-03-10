@@ -32,6 +32,9 @@ namespace SocialMedia.DataAccess.Context
         public DbSet<Post> Posts { get; set; }
         public DbSet<PostLike> PostLikes { get; set; }
         public DbSet<Follow> Follows { get; set; }
+        public DbSet<Chat> Chats { get; set; }  
+        public DbSet<AppUserChat> AppUserChats { get; set; }
+        public DbSet<Message> Messages { get; set; }        
 
     }
 }
