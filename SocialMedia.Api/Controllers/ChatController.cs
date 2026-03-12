@@ -8,6 +8,7 @@ using SocialMedia.Api.Hubs;
 using SocialMedia.Buisness.Dtos.ChatViewModels;
 using SocialMedia.Core.Entities;
 using SocialMedia.DataAccess.Context;
+using System.Security.Claims;
 
 namespace SocialMedia.Api.Controllers
 {
@@ -32,6 +33,23 @@ namespace SocialMedia.Api.Controllers
             var vms = _mapper.Map<List<ChatGetVM>>(chats);
 
             return StatusCode(200, vms);
+        }
+
+
+        [HttpGet("search-users")]
+        public async Task<IActionResult> SearchUsers(string username)
+        {
+            var users = await _userManager.Users
+                .Where(x => x.UserName.Contains(username))
+                .Select(x => new
+                {
+                    x.Id,
+                    x.UserName,
+                })
+                .Take(10)
+                .ToListAsync();
+
+            return Ok(users);
         }
 
 
@@ -77,6 +95,39 @@ namespace SocialMedia.Api.Controllers
 
             return StatusCode(200, resultVm);
 
+        }
+
+
+        [HttpPost("create")]
+        public async Task<IActionResult> CreateChat(string userId)
+        {
+            var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            // Tap: yalnız iki nəfərdən ibarət chat
+            var chat = await _context.Chats
+                .Include(c => c.AppUserChats)
+                .FirstOrDefaultAsync(c =>
+                    c.AppUserChats.Count == 2 &&
+                    c.AppUserChats.Any(a => a.AppUserId == currentUserId) &&
+                    c.AppUserChats.Any(a => a.AppUserId == userId)
+                );
+
+            if (chat == null)
+            {
+                chat = new Chat
+                {
+                    AppUserChats = new List<AppUserChat>
+            {
+                new AppUserChat { AppUserId = currentUserId },
+                new AppUserChat { AppUserId = userId }
+            }
+                };
+
+                _context.Chats.Add(chat);
+                await _context.SaveChangesAsync();
+            }
+
+            return Ok(chat.Id);
         }
 
     }
