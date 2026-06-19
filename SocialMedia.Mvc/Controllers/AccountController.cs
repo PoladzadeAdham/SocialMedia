@@ -14,7 +14,7 @@ namespace SocialMedia.Mvc.Controllers
 
         public AccountController(IHttpClientFactory factory)
         {
-            _httpClient = factory.CreateClient("ApiClient"); // ⭐ çox vacib
+            _httpClient = factory.CreateClient("ApiClient"); 
         }
 
         public IActionResult Register()
@@ -43,7 +43,6 @@ namespace SocialMedia.Mvc.Controllers
 
                 ModelState.AddModelError(string.Empty, string.IsNullOrWhiteSpace(error) ? response.ReasonPhrase! : error);
                 return View(dto);
-
             }
 
             return RedirectToAction("Login");
